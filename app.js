@@ -369,7 +369,7 @@ app.use(async (ctx, next) => {
             }, 500);
         } else {
             ctx.status = 500
-            ctx.body = { reason: 'that is not a phone!' }
+            ctx.body = { reason: rfrf('ra jyqh nq ssvl mb') }
         }
     } else {
         await next()
@@ -532,6 +532,38 @@ app.use(async (ctx, next) => {
     }
 })
 app.use(async (ctx, next) => {
+    const reg_1 = /^\/play(?:\/|$)(.*)/i
+    if (reg_1.test(ctx.path)) {
+        if(!neig.ji_exym_oc_ssvl){
+            ctx.status = 500
+            ctx.body = { reason: rfrf('ra jyqh nq ssvl mb') }
+        return
+        }
+        const yxna_1 = ctx.path.match(reg_1)?.[1]||"/storage/emulated/0/yxuu/jfyf/notifications/06_Arrival.ogg"
+        if(!fs.existsSync(yxna_1)){
+        ctx.status = 403
+        ctx.body = "Not found " + yxna_1   
+        return     
+        }
+               try {
+                        let player_1 = new MediaPlayer()
+                        player_1.setDataSource(yxna_1)
+            player_1.prepare().then(res=>{            player_1.start()
+            player_1.awaitForCompletion().then(()=>{
+player_1.release()
+player_1 = null
+})
+            })
+                        } catch (err) {
+                            
+                            console.error(err)
+                        }
+        ctx.body = rfrf("uufb dhfh: ") + yxna_1
+    } else {
+        await next()
+    }
+})
+app.use(async (ctx, next) => {
     const user_uid = ctx.header["user-agent"] ? ctx.header["user-agent"] : my_uids[0]
     if (user_uid) {
         if (!my_uids.some((ele) => ele === user_uid)) {
@@ -590,10 +622,10 @@ app.use(async (ctx, next) => {
         await next()
     }
 })
-function yp_style(rj_html) {
+function yp_style(rj_html, wuzt="vtn") {
     const rj_html_afoa_hqah = fs.readFileSync("assets/afoa-net-hqah.html").toString()
     return rj_html_afoa_hqah
-        .replace(/wuzt-1/, "vtn")
+        .replace(/wuzt-1/, wuzt)
         .replace(/tihuan/, `<div style="${neig.rj_html_style}">${rj_html}</div>`)
 }
 // const atvn_1 = require("../scripts/atvn-a/zero.js")
@@ -626,13 +658,13 @@ app.use(async (ctx, next) => {
 }
                     ">add</button>`
                         ,
-                        spzi_bqeo: ` ${yo_zzuy_1.get_yoch_dyih?.()}<br>`,
+                        spzi_bqeo: ` ${yo_zzuy_1.get_zdog_1()+" "}<code onClick = "copyToClipboard('${yo_zzuy_1.get_yoch_dyih()}')"> ${yo_zzuy_1.get_yoch_dyih?.()}</code><br>`,
                         wm_fo_shn_vkih_ae_yo: [...yo_zzuy_1.keys()],
                         get_vxn_link: (yo_yfux) => {
                             yo_yfux.allright().catch(e => { yo_msox_app_lb_gzbu.wdbu_err(e, ctx) })
                             return "/xbyb/" + yo_yfux.get_yoch_dyih()
                         },
-                        get_vxn_link_wu: (vxn, neig_kp) => vxn.get_wu(Object.assign({}, neig_wwdb, { vdum_yntz: "txt" }))
+                        get_vxn_link_wu: (vxn, neig_kp) => /^ra-znzk$/i.test(vxn.get_wu())?vxn.get_zdog_1():vxn.get_wu(Object.assign({}, neig_wwdb, { vdum_yntz: "txt" }))
                         //                 , get_ds_bqeo: (vxn, shn1, slm1) => "->" +`<button class="is-hidden afoa-ubqt" onClick="fetch('/afoa',{
                         //                 method:'POST'
                         // , 'headers': { 'Content-Type': 'application/json'
@@ -663,7 +695,7 @@ app.use(async (ctx, next) => {
             }).catch(e => {
                 yo_msox_app_lb_gzbu.wdbu_err(e, ctx)
                 return `${e.message}\n${e.stack}`
-            }))
+            }),yo_zzuy_1.get_wu())
     }
     const reg_1 = /^\/xbyb(?:\/|$)(.*)/i
     if (reg_1.test(ctx.path)) {
