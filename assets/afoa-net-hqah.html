@@ -6,60 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>wuzt-1</title>
     <link rel="icon" href="/wrvr_imgs/logo.ico" />
+    <link rel="stylesheet" href="/styles/afoa-hym.css"/>
     <!-- 引入CodeMirror CSS -->
     <link rel="stylesheet" href="/node_modules/codemirror/lib/codemirror.css">
     <link rel="stylesheet" href="/styles/xz-5-fd.css" />
     <!-- 引入CodeMirror JavaScript -->
     <script src="/node_modules/codemirror/lib/codemirror.js"></script>
+    <script src="/node_modules/codemirror/addon/selection/active-line.js"></script>
     <script src="/scripts/exym.qwse.js"></script>
     <!-- 引入CodeMirror JavaScript语言模式（这里是JavaScript） -->
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.9/mode/javascript/javascript.min.js"></script> -->
     <style>
-        :root {
-
-            --bg-color: #f0f0f2;
-
-            --text-color: #000;
-
-            --max-width: 100%;
-
-            --font-size: 100%;
-
-        }
-
-        input {
-            max-width: 58%;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-
-        button {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-
-        a {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            width: 100%;
-            font-size: var(--font-size);
-            height: 100vh;
-            margin: 0;
-            display: list-item;
-            justify-content: center;
-            align-items: center;
-        }
-
-        img {
-            max-width: var(--max-width);
-            min-width: 30%;
-        }
-
         .is-visible {
             display: inline-flex;
         }
@@ -68,6 +25,8 @@
             display: none;
         }
     </style>
+    <script src="/qwse_1/zkrs.js">
+    </script>
     <script>
         let is_visible
         function odrg_rluu(rj_id) {
@@ -86,37 +45,6 @@
             // }
             is_visible = !is_visible
             // const wm1 = document.getElementsByClassName("afoa-ubqt")
-        }
-        if (new Date().getHours() > 18 || new Date().getHours() < 8) {
-            changeTheme("dark")
-        }
-        function changeFontSize(vn_kp = 100) {
-            document.documentElement.style.setProperty('--font-size', String(vn_kp).replace(/^(\d+)$/, "$1%"));
-        }
-        function changeMaxWidth(vn_kp = 100) {
-            document.documentElement.style.setProperty('--max-width', String(vn_kp).replace(/^(\d+)$/, "$1%"));
-        }
-        function changeTheme(rj_theme = 'dark') {
-
-            if (rj_theme === "dark") {
-
-                document.documentElement.style.setProperty('--bg-color', '#333');
-
-                document.documentElement.style.setProperty('--text-color', '#fff');
-
-            } else if (rj_theme === 'little-dark') {
-                document.documentElement.style.setProperty('--bg-color', '#aaaaaa');
-
-                document.documentElement.style.setProperty('--text-color', '#fff');
-
-            } else {
-
-                document.documentElement.style.setProperty('--bg-color', '#f0f0f2');
-                // document['code-editor'].style.setProperty('background-color', "#f0f0f2")
-                document.documentElement.style.setProperty('--text-color', '#000');
-
-            }
-
         }
     </script>
 </head>
