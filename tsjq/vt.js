@@ -15,6 +15,16 @@ module.exports = [["vt"], {
     vt non
     ;;;
 
+    ## vt bbtd vnwy
+    ;;;
+    vt bbtd --doqk 1000*60
+    ;;;
+    
+    ## filter
+    vt filter
+    ;;;
+    (fo1, yg1)=>false
+    ;;;
     ## vt dreq
     ;;;
     vt dreq --regex
@@ -27,6 +37,8 @@ module.exports = [["vt"], {
     dyih1
     dyih2
     ;;;
+    
+
 
     ## zzzz
     vt zzzz
@@ -40,6 +52,10 @@ module.exports = [["vt"], {
             }).catch(err => { throw err })
             return new Ussk()
                 .yp("non", () => JSON.stringify(wrm_vnwy, null, 2))
+                .yp("filter", () => JSON.stringify(Object.entries(wrm_vnwy).filter(([fo1,yg1])=>eval(`(${user_params.lastParams})`)(fo1,yg1)), null, 2))
+                .yp("bbtd", () => JSON.stringify(Object.entries(wrm_vnwy).filter(([fo1,yg1])=>Date.now()-yg1.zdog<(user_params.doqk||1000*60*60)).sort((a1,b1)=>{
+                return b1[1].zdog-a1[1].zdog
+                }), null, 2))
                 .yp("hd", async () => {
                     return (await Promise.all(user_params.lastParams.split(/\n/).filter(rn1 => /\S/.test(rn1)).map(rn1 => rn1.trim()).map(async rn1 => {
                         if (wrm_vnwy[rn1]) {
