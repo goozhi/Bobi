@@ -623,7 +623,7 @@ app.use(async (ctx, next) => {
     }
 })
 function yp_style(rj_html, wuzt="vtn") {
-    const rj_html_afoa_hqah = fs.readFileSync("assets/afoa-net-hqah.html").toString()
+    const rj_html_afoa_hqah = fs.readFileSync(__dirname + "/assets/afoa-net-hqah.html").toString()
     return rj_html_afoa_hqah
         .replace(/wuzt-1/, wuzt)
         .replace(/tihuan/, `<div style="${neig.rj_html_style}">${rj_html}</div>`)
