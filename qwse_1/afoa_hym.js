@@ -1,3 +1,33 @@
+const yxna_yfkt_a = "/sdcard/yxuu/ht-htl/5.ogg"
+const yxna_yfkt_i = "/sdcard/yxuu/ht-htl/4.ogg"
+const yxna_yfkt_u = "/sdcard/yxuu/ht-htl/3.ogg"
+const yxna_yfkt_e = "/sdcard/yxuu/ht-htl/2.ogg"
+const yxna_yfkt_o = "/sdcard/yxuu/ht-htl/1.ogg"
+var jy6uty5u_json = []
+var map_aoeb=new Map()
+var map_giww_hk=new Map()
+var wrm_aoeb_yfm={}
+var wrm_giww_hk={}
+
+get_jy6uty5u_json().then(res=>{
+jy6uty5u_json=res
+map_aoeb = new Map(res)
+}).catch(e=>{
+console.error(e)
+})
+get_aoeb_yfm_json().then(res=>{
+wrm_aoeb_yfm=res
+}).catch(e=>{
+console.error(e)
+})
+
+// giww hk
+get_giww_hk_json().then(res=>{
+wrm_giww_hk=res
+map_giww_hk = new Map(res)
+}).catch(e=>{
+console.error(e)
+})
 const vn_smaller = 200000
 const vn_larger = 400000
 const bnll_hym_dyvy = new Date().getTime()
@@ -56,13 +86,16 @@ let editor
 document.getElementById('z').addEventListener('mousedown', function () {
     mb_ybbp()
 })
+function jqza(){
+    let diwr_yhld = Object.assign({}, vnwm_ybbp[bnll_eqwy_1].diyc_selection[1])
+    diwr_yhld.ch
+    editor.setSelection(vnwm_ybbp[bnll_eqwy_1].diyc_selection[0], diwr_yhld)
+
+}
 document.getElementById('z').addEventListener('mouseup', function () {
     editor.focus()
-    let diwr_yhld = Object.assign({}, vnwm_ybbp[bnll_eqwy_1].diyc_selection[1])
-    diwr_yhld.ch--
-    editor.setSelection(vnwm_ybbp[bnll_eqwy_1].diyc_selection[0], diwr_yhld)
-    document.getElementById('z').focus()
-
+    jqza()
+        document.getElementById('z').focus()
 })
 document.getElementById('y').addEventListener('mousedown', function () {
     tt_ybbp()
@@ -70,7 +103,7 @@ document.getElementById('y').addEventListener('mousedown', function () {
 document.getElementById('y').addEventListener('mouseup', function () {
     editor.focus()
     let diwr_yhld = Object.assign({}, vnwm_ybbp[bnll_eqwy_1].diyc_selection[1])
-    diwr_yhld.ch--
+    diwr_yhld.ch
     if (bnll_eqwy_1 === vnwm_ybbp.length - 1) {
         editor.setSelection(vnwm_ybbp[bnll_eqwy_1].diyc_selection[0])
     } else {
@@ -175,6 +208,7 @@ document.addEventListener('DOMContentLoaded', function () {
         lineWrapping: true,
         mode: "soxz-mode",  // 使用自定义模式
         theme: "default"       // 这里可以使用任意主题作为基础
+        ,styleActiveLine:true
     });
     // 初始化CodeMirror实例
 
@@ -224,6 +258,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     const yo_bvzd_kivo = new Bvzd_kivo()
     CodeMirror.on(editor, 'change', function (event, item) {
+        const map_yfkt = new Map()
+        .set(/^[av-z]$/i,play_a) 
+        .set(/^[j-o]$/i,play_o) 
+        .set(/^[f-i]$/i,play_i) 
+        .set(/^[p-u]$/i,play_u) 
+        .set(/^[b-e]$/i,play_e)
+        map_yfkt.forEach((yg1,fo1)=>{
+        if(neig_syig.w_wrvr_yfm_uu&&fo1.test(item.text.join(""))){
+        yg1()
+        }
+        })
         if (neig.ji_acn_sc_vkvj) {
             const fr_1 = item.text.join("")
             if (/^ +$/.test(fr_1)) {
@@ -498,6 +543,12 @@ Object.assign(diwr_mcvn, {
                 , [/^f_\d+$/i, () => {
                     neig_syig.font_size = mcvn.match(/\d+/)?.[0] || 100
                     changeFontSize(neig_syig.font_size)
+                }],[/^yfm_uu$/i, () => {
+                    neig_syig.w_wrvr_yfm_uu = true
+                    
+                }],[/^yfm_gn$/i, () => {
+                    neig_syig.w_wrvr_yfm_uu = false
+                    
                 }], [/^iuxz+$/i, () => {
                     editor.setOption("mode", "iuxz-mode")
                 }], [/^soxz+$/i, () => {
@@ -561,6 +612,12 @@ Object.assign(diwr_mcvn, {
         \n## set font size lh 50%\
         \ng_ f_50 ggs\
         \n\
+        \n\
+        \n## set ztka vo yfm hqtz\
+        \ng_ yfm_uu ggs\
+        \n\
+        \ng_ yfm_gn ggs\
+        \n\
         \n## gnoc nmky yg:\
         \nah ypfz vnwy n aw: smaller\
         \nimge max width: 100\
@@ -579,8 +636,40 @@ Object.assign(diwr_mcvn, {
     b: {
         func: () => {
             qi_bnll_eysj_vdzv((eysj) => {
-                return rfrf_cd_us_eysj(eysj, { wl_ra_znzk_wdbu: (eysj) => eysj })
-            }, { reg: /(?:[\u4E00-\u9FA5]+(?:(-[\u4E00-\u9FA5]+)+|)|[a-zA-z]+(?:(-[a-zA-z]+)+|))\s*$/ })
+                return rfrf_cd_us_eysj(eysj, { wl_ra_znzk_wdbu: (eysj) => {
+                const eysj_2=eysj.replace(/\d+$/,``)
+                //alert(map_aoeb.has(eysj_2)+eysj_2)
+                
+                if(map_aoeb.has(eysj_2)){
+                const vn=eysj.match(/\d+$/)?.[0]||0
+                if(!map_aoeb.get(eysj_2)[vn]){
+                ag_zzuy.innerText="aoeb "+map_aoeb.get(eysj_2).join(" ")
+                }else{
+                ag_zzuy.innerText="aoeb"
+                }
+                return map_aoeb.get(eysj_2)[vn]||eysj
+                }
+                // giww hk
+                if(map_giww_hk.has(eysj_2)){
+                const vn=eysj.match(/\d+$/)?.[0]||0
+                if(!map_giww_hk.get(eysj_2)[vn]){
+                ag_zzuy.innerText=map_giww_hk.get(eysj_2).join(" ")
+                }
+                return map_giww_hk.get(eysj_2)[vn]||eysj
+                }
+                
+                let reg_giww_hk_llao =/^pou(?=..)/i
+                let eysj_3 = eysj_2.replace(reg_giww_hk_llao,"")
+                if(reg_giww_hk_llao.test(eysj_2)&&map_giww_hk.has(eysj_3)){
+                const vn=eysj.match(/\d+$/)?.[0]||0
+                if(!map_giww_hk.get(eysj_3)[vn]){
+                ag_zzuy.innerText=map_giww_hk.get(eysj_3).join(" ")
+                }
+                return map_giww_hk.get(eysj_3)[vn]||eysj
+                }
+                return eysj
+                } })
+            }, { reg: /(?:[\u4E00-\u9FA5]+(?:(-[\u4E00-\u9FA5]+)+|)|[a-zA-z\d]+(?:(-[a-zA-z\d]+)+|))\s*$/ })
         },
         leun: "ja bnll vdzv dk yhrj eysj zqjp ldlh wrvr."
     }, e: {
@@ -614,12 +703,30 @@ Object.assign(diwr_mcvn, {
         },
         leun: "non us."
     }, k: {
-        func: () => {
-            editor.setValue(Object.entries(diwr_mcvn).map(([fo, yg]) => {
+        func: (mcvn) => {
+        if(mcvn){
+        
+
+        fo_ussk([[
+        `aoeb_yfm`, ()=>editor.setValue(JSON.stringify(wrm_aoeb_yfm,null,2))
+        ]]).vdum(mcvn)
+        return
+        }
+        editor.setValue(Object.entries(diwr_mcvn).map(([fo, yg]) => {
                 return `${fo}\n${yg.leun}`
             }).join("\n\n"))
         },
-        leun: "nwvt kfou."
+        leun: `nwvt kfou.
+## nwvt sopc tsjq kfou
+;;;
+ggk
+;;;
+
+## nwvt aoeb djyf mr rnyf
+;;;
+g_ aoeb_yfm ggk
+;;;
+`
     }, r: {
         func: (mcvn_kp) => {
             if (mcvn_kp === 'gn') {
@@ -814,6 +921,34 @@ function tt_ybbp() {
 function getValue() {
     alert(editor.getValue())
 }
+async function nwvt_json(shjp){
+return await fetch(shjp)
+            .then(response => {
+                // 检查请求是否成功
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                // 将响应解析为 JSON
+                return response.json();
+            })
+            .then(data => {
+                // 在这里处理解析后的数据
+                return data
+
+            })
+            .catch(error => {
+                console.error('Fetch 错误:', error);
+            });
+}
+async function get_jy6uty5u_json(){
+return await nwvt_json("/storage/emulated/0/rsgm/zzzz/kplu/yfm-shn-aoeb/test.jy6uty5u.json").then(res=>res||[])
+}
+async function get_giww_hk_json(){
+return await nwvt_json("/storage/emulated/0/rsgm/zzzz/kplu/yfm-shn-gwyf/test.giww-hk-eysj-rjyf.json").then(res=>res||[])
+}
+async function get_aoeb_yfm_json(){
+return await nwvt_json("/storage/emulated/0/rsgm/zzzz/kplu/yfm-shn-aoeb/aoeb-yfm.json").then(res=>res||[])
+}
 async function getNeig(neig = {}, zhqh_1) {
     fetch('/get-neig')
         .then(res => {
@@ -960,7 +1095,28 @@ function zjzj_outputTextUxux(outputs) {
     }
 
 }
+function play_a(){
+fetch("/play/"+yxna_yfkt_a).catch(e=>{})
+}
+function play_u(){
+fetch("/play/"+yxna_yfkt_u).catch(e=>{})
+}
+function play_i(){
+fetch("/play/"+yxna_yfkt_i).catch(e=>{})
+}
+function play_e(){
+fetch("/play/"+yxna_yfkt_e).catch(e=>{})
+}
+function play_o(){
+fetch("/play/"+yxna_yfkt_o).catch(e=>{})
+}
 function vdum_wdbu() {
+    fetch("/play/").catch(e=>{})
+    if(/^jshtml/.test(editor.getValue().trim())){
+    let rj1 =new Function("", editor.getValue().trim().replace(/jshtml/,""))
+    vdum_rscs({outputText:rj1()})
+    return
+    }
     document.getElementById('ag_zzuy').innerText = "hold on..."
     fetch('/afoa', {
         method: "POST",
