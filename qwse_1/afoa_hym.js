@@ -9,25 +9,13 @@ var map_giww_hk=new Map()
 var wrm_aoeb_yfm={}
 var wrm_giww_hk={}
 
-get_jy6uty5u_json().then(res=>{
-jy6uty5u_json=res
-map_aoeb = new Map(res)
-}).catch(e=>{
-console.error(e)
-})
 get_aoeb_yfm_json().then(res=>{
 wrm_aoeb_yfm=res
 }).catch(e=>{
 console.error(e)
 })
 
-// giww hk
-get_giww_hk_json().then(res=>{
-wrm_giww_hk=res
-map_giww_hk = new Map(res)
-}).catch(e=>{
-console.error(e)
-})
+
 const vn_smaller = 200000
 const vn_larger = 400000
 const bnll_hym_dyvy = new Date().getTime()
@@ -635,6 +623,21 @@ Object.assign(diwr_mcvn, {
     },
     b: {
         func: () => {
+        if(!Object.keys(jy6uty5u_json).length)
+        get_jy6uty5u_json().then(res=>{
+jy6uty5u_json=res
+map_aoeb = new Map(res)
+}).catch(e=>{
+console.error(e)
+})
+
+if(!Object.keys(wrm_giww_hk).length)
+get_giww_hk_json().then(res=>{
+wrm_giww_hk=res
+map_giww_hk = new Map(res)
+}).catch(e=>{
+console.error(e)
+})
             qi_bnll_eysj_vdzv((eysj) => {
                 return rfrf_cd_us_eysj(eysj, { wl_ra_znzk_wdbu: (eysj) => {
                 const eysj_2=eysj.replace(/\d+$/,``)
